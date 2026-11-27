@@ -1,0 +1,18 @@
+_MAIN:
+PRINT "PRESS A TO CONTINUNE"
+
+READKEY 'A'
+
+PRINTLN "GOOD JOB!! NOW TYPE ☭"
+
+var i = input(1, "ONLY CTRL C CTRL V WILL SAVE YOU")
+
+if i == 0c262d:
+    PRINTLN "YOU WIN"
+    exit(0)
+else:
+    CLEAR()
+    jmp _MAIN
+end
+
+LABEL_END;

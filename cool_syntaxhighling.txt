@@ -1,0 +1,74 @@
+{
+  "editor.fontSize": 17,
+  "editor.defaultColorDecorators": "always",
+  "workbench.colorTheme": "Visual Studio Dark",
+  "explorer.confirmDragAndDrop": false,
+  "asm-code-lens.assembler": "nasm (x86)",
+  "files.associations": {
+    "*.{asm,s}": "x86asm"
+  },
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "keyword.control.instruction.x86asm",
+        "settings": { "foreground": "#e74dda" }
+      },
+      {
+        "scope": "variable.language.register.x86asm",
+        "settings": { "foreground": "#4EC9B0" }
+      },
+      {
+        "scope": "keyword.other.labels",
+        "settings": { "foreground": "#38DCAA", "fontStyle": "bold" }
+      },
+      {
+        "scope": [
+          "keyword.other.directive.x86asm",
+          "keyword.control.directive.x86asm",
+          "keyword.other.directive"
+        ],
+        "settings": { "foreground": "#56B6C2", "fontStyle": "bold" }
+      },
+      {
+        "scope": ["keyword.control.section.x86asm"],
+        "settings": { "foreground": "#1dc275" }
+      },
+      {
+        "scope": ["entity.name.function.label.x86asm"],
+        "settings": { "foreground": "#7bcdff" }
+      },
+      {
+        "scope": ["entity.name.function.x86asm"],
+        "settings": { "foreground": "#ffb76f" }
+      }
+    ]
+  },
+  "highlight.regexes": {
+    "(;.*)(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "g",
+      "decorations": [{ "color": "#6A9955" }]
+    },
+    "(?<!;.*)(\\.(?!(?:text|data|bss|rodata|global|extern|section)\\b)[a-zA-Z0-9_$]+)(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "g",
+      "decorations": [{ "color": "#7bcdff" }]
+    },
+    "(?<!;.*)\\b(?:d[bwdqtoyz]|res[bwdqtoyz])\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gi",
+      "decorations": [{ "color": "#2abf61" }]
+    },
+    "(?<!;.*)\\bequ\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gi",
+      "decorations": [{ "color": "#428462" }]
+    },
+    "(?<!;.*)\\b(?:int|syscall)\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gi",
+      "decorations": [{ "color": "#ff5d85", "fontStyle": "bold" }]
+    }
+  },
+}
+put this before things like "markdown.editor.quickSuggestions":

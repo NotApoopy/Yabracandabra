@@ -1,0 +1,60 @@
+start label: _MAIN: and ends with LABEL_END
+
+function NAME(arg1, arg2):
+    println "Hello world"!
+end
+
+forever OPTIONS:
+repeated a action forever
+OPTIONS[
+    1, multiloop: runs in the backround while other code in executed
+    2, delay SECONDS: waits seconds before the loop starts 
+]
+end
+
+while CONDITION:
+    repeats code while a condition is met
+end
+
+expressions: {
+    i++     increases variable I by 1
+    i--     decreases variable I by 1
+    not     oppisite of next boolean value (e.g var bool = true bool = not bool)
+    and     for if statements where two things must be true
+    or      for if statements if one of the things are true
+}
+
+datatypes: {
+    there all are declared automatically when you declare a var
+    int          a standard integer
+    string      "a standard string" or 'a standard string'
+    float        0.312
+    hexadecimal 0xHEXVALUE (e.g 0x1b)
+    unicode     0cASCII (e.g 0c262D ☭)
+}
+
+if EXPRESSION > OR < OR >= OR <= OR == VALUE:
+    else:
+end
+
+
+input(bytes to take, 'text on input')
+
+clear(OPTIONS): clears the screen
+
+println(): prints a newline
+print(): prints on top of line
+
+
+RETURN_BACK returns back to the label it was called from
+
+
+sleep(seconds) waits for a select amount of time before proceeding
+
+LABEL_END used at the end of a label
+
+
+glbl <VAR/FUNC> used to make a variable or local function able to be accessed from anywhere, can be used in if statements (if i figure it out)
+
+
+exit( exit code, for example exit(0) )
