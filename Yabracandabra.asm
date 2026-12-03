@@ -42,9 +42,14 @@ _start:
     exit 0
 
 _out:
-    mov r8,     [rsp + 32] ; argv[3] this is in _out because when the program starts it has to expect argv[2] or it will show help msg, butt there is no message for argv[3] and that will collapse a tower so its in here, where the program knows there is argv[3]
-    cmp r8,     "-o"
+    mov r8,     [rsp + 24] ; argv[3] this is in _out because when the program starts it has to expect argv[2] or it will show help msg, butt there is no message for argv[3] and that will collapse a tower so its in here, where the program knows there is argv[3]
+    cmp word [r8], "-o"
     je .part2              ; part 2 of checking da stuff, idk how i get argv[4] tho
-    jne _start             ; jump if not equal _start
+.err:
+    PRINT {"EY YOU IDIOT YOU HAVE TO PUT IN THE FILENAME YA DINGLEBELL"}
+    exit 0
 .part2:
+    mov r11,    [rsp + 32]
+    cmp r11, 0
+    je .err
     exit 0                 ; placeholder code
