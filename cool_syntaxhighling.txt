@@ -1,4 +1,11 @@
 {
+  "editor.inlineSuggest.enabled": false,
+  "editor.wordBasedSuggestions": "off",
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
   "editor.fontSize": 17,
   "editor.defaultColorDecorators": "always",
   "workbench.colorTheme": "Visual Studio Dark",
@@ -7,19 +14,35 @@
   "files.associations": {
     "*.{asm,s}": "x86asm"
   },
+  "[html][javascript][css]": {
+    "editor.quickSuggestions": {
+      "other": "on",
+      "comments": "off",
+      "strings": "on"
+    },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.suggest.selectionMode": "always"
+  },
   "editor.tokenColorCustomizations": {
     "textMateRules": [
       {
         "scope": "keyword.control.instruction.x86asm",
-        "settings": { "foreground": "#e74dda" }
+        "settings": {
+          "foreground": "#e74dda"
+        }
       },
       {
         "scope": "variable.language.register.x86asm",
-        "settings": { "foreground": "#4EC9B0" }
+        "settings": {
+          "foreground": "#4EC9B0"
+        }
       },
       {
         "scope": "keyword.other.labels",
-        "settings": { "foreground": "#38DCAA", "fontStyle": "bold" }
+        "settings": {
+          "foreground": "#38DCAA",
+          "fontStyle": "bold"
+        }
       },
       {
         "scope": [
@@ -27,48 +50,205 @@
           "keyword.control.directive.x86asm",
           "keyword.other.directive"
         ],
-        "settings": { "foreground": "#56B6C2", "fontStyle": "bold" }
+        "settings": {
+          "foreground": "#56B6C2",
+          "fontStyle": "bold"
+        }
       },
       {
-        "scope": ["keyword.control.section.x86asm"],
-        "settings": { "foreground": "#1dc275" }
+        "scope": [
+          "keyword.control.section.x86asm"
+        ],
+        "settings": {
+          "foreground": "#1dc275"
+        }
       },
       {
-        "scope": ["entity.name.function.label.x86asm"],
-        "settings": { "foreground": "#7bcdff" }
+        "scope": [
+          "entity.name.function.label.x86asm"
+        ],
+        "settings": {
+          "foreground": "#7bcdff"
+        }
       },
       {
-        "scope": ["entity.name.function.x86asm"],
-        "settings": { "foreground": "#ffb76f" }
+        "scope": [
+          "entity.name.function.x86asm"
+        ],
+        "settings": {
+          "foreground": "#ffb76f"
+        }
       }
     ]
   },
   "highlight.regexes": {
-    "(;.*)(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+    "(`(?:\\\\.|[^`\\\\\\n])*`)(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
       "filterFileRegex": ".*\\.(asm|s)$",
-      "regexFlags": "g",
-      "decorations": [{ "color": "#6A9955" }]
+      "regexFlags": "gm",
+      "decorations": [
+        {
+          "color": "#CE9178"
+        }
+      ]
     },
-    "(?<!;.*)(\\.(?!(?:text|data|bss|rodata|global|extern|section)\\b)[a-zA-Z0-9_$]+)(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+    "(;.*)(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
       "filterFileRegex": ".*\\.(asm|s)$",
-      "regexFlags": "g",
-      "decorations": [{ "color": "#7bcdff" }]
+      "regexFlags": "gm",
+      "decorations": [
+        {
+          "color": "#6A9955"
+        }
+      ]
     },
-    "(?<!;.*)\\b(?:d[bwdqtoyz]|res[bwdqtoyz])\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+    "(?<!;[^\\n]*)(\\.(?!(?:text|data|bss|rodata|global|extern|section)\\b)[a-zA-Z0-9_$]+)(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
       "filterFileRegex": ".*\\.(asm|s)$",
-      "regexFlags": "gi",
-      "decorations": [{ "color": "#2abf61" }]
+      "regexFlags": "gm",
+      "decorations": [
+        {
+          "color": "#7bcdff"
+        }
+      ]
     },
-    "(?<!;.*)\\bequ\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+    "(?<!;[^\\n]*)\\b(?:jmp|j(?:n?(?:[abceglopsz]|ae|be|ge|le)|cxz|ecxz|rcxz|mp|pe|po))\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
       "filterFileRegex": ".*\\.(asm|s)$",
-      "regexFlags": "gi",
-      "decorations": [{ "color": "#428462" }]
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#e74dda"
+        }
+      ]
     },
-    "(?<!;.*)\\b(?:int|syscall)\\b(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)" : {
+    "(?<!;[^\\n]*)\\b(?:d[bwdqtoyz]|res[bwdqtoyz])\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
       "filterFileRegex": ".*\\.(asm|s)$",
-      "regexFlags": "gi",
-      "decorations": [{ "color": "#ff5d85", "fontStyle": "bold" }]
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#3eff85"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\bequ\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#428462"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\b(?:syscall)\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#ff7295",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\b(?:int)\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#e18098",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)(?<!\\w)%(?:ifdef|endif|elifdef)\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#22a3ff",
+          "fontStyle": "bold underline"
+        }
+      ]
+    },
+    "(?<![;\\w])%define\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#008be1",
+          "fontStyle": "bold underline"
+        }
+      ]
+    },
+    "(?<![;\\w])CPU\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#b3ff4f"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\b\\d+\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#B5CEA8"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\b[0-7]+[oq]\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#B5CEA8"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)(?:\\b0x[0-9a-f]+|\\$\\d[0-9a-f]*|\\b\\d[0-9a-f]*h)\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#B5CEA8"
+        }
+      ]
+    },
+
+
+    "(?<!;[^\\n]*)\\bsection\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#567ce4",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\bBITS|org\\b(?=(?:[^\"'`\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'`\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#4cff67"
+        }
+      ]
+    },
+    "(?<!;[^\\n]*)\\btimes\\b(?=(?:[^\"'\\n]*(?:\"[^\"\\n]*\"|'[^'\\n]*'|`[^`\\n]*`))*[^\"'\\n]*$)": {
+      "filterFileRegex": ".*\\.(asm|s)$",
+      "regexFlags": "gim",
+      "decorations": [
+        {
+          "color": "#e74dda"
+        }
+      ]
     }
   },
+  "markdown.editor.quickSuggestions": true,
+  "editor.suggest.selectionMode": "never",
+  "editor.inlineSuggest.edits.renderSideBySide": "never",
+  "editor.inlineSuggest.showToolbar": "never",
+  "editor.suggest.showInlineDetails": false,
+  "terminal.integrated.enableMultiLinePasteWarning": "never"
 }
+
 put this before things like "markdown.editor.quickSuggestions":
