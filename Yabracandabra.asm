@@ -46,5 +46,5 @@ _out:
     cmp r8,     "-o"
     je .part2              ; part 2 of checking da stuff, idk how i get argv[4] tho
     jne _start             ; jump if not equal _start
-.part2
-    call _exit             ; placeholder code
+.part2:
+    exit 0                 ; placeholder code
