@@ -7,31 +7,15 @@
 
 
 BITS 64
+%include "./macros.asm"
 
-%macro exit 1 ; an exit macro, you should use macros :)
-    mov rax, 60 ; sys_exit
-    mov rdi, %1 ; gets first argument, uses it as exit code
-    syscall     ; very argument driven code
-%endmacro
-
-%macro PRINT 1 ; a print macro
-section .data  ; goes to section .data
-    %%msg db %1 ; %% means its a local "variable..?"
-    %%msglen equ $-%%msg ; gets len
-section .text ; goes to .text for the code of the macro
-    mov rax, 1
-    mov rdi, 1
-    mov rsi, %%msg 
-    mov rdx, %%msglen
-    syscall
-%endmacro
 
 section .data
     ext db "ybcr", 0 ; the extension needed
-    err db 0x1b, "[2J]", "WRONG EXTENSION DINGLEBELL", 0 ; the error msg
+    err db "WRONG EXTENSION DINGLEBELL", 10 ; the error msg
     errlen equ $-err
     nwl db 0x0A ; newline character, might not required might be i havent written the full code at the time of this comment but seems cooler
-    tab db 0x09 ; tab character, yknow it
+    tab db 0x09 ; tab character, yknow itd
     
 
 
@@ -39,11 +23,10 @@ section .text
     global _start
 
 _start:
-    mov rax, [rsp]              ; normally at the start rsp is equal to arg 
-    mov r15, [rsp + 16]         ; rsp + 8 is the name of the file you assemble this into, i am not sure but i believe this is the first argument
-
+    mov rax,    [rsp]              ; normally at the start rsp is equal to arg 
+    mov r15,    [rsp + 16]         ; rsp + 8 is the name of the file you assemble this into, i am not sure but i believe this is the first argument
     cmp rax, 1                  ; checks if rax has ~2 args idk
-    jg .what                    ; jump if greater them, for jump if greater then or equal use jge
+    jg _out                     ; jump if greater them, for jump if greater then or equal use jge
     cmp rax, 1                  ; checks if no args
     je .help                    ; jump if equal
 
@@ -58,9 +41,10 @@ _start:
     pop rax         ; idk if this matters it will exit anyway but we fetch rax again!!
     exit 0
 
-.what:
-    push rax        ; pushes rax to the stack so we can save its value
-    PRINT "SIR TOO MANY ARGUMENTS PLEASE SLOW DOWN wow the regex.."
-    pop rax         ; idk if this matters it will exit anyway but we fetch rax again!!
-    exit 0
-    
+_out:
+    mov r8,     [rsp + 32] ; argv[3] this is in _out because when the program starts it has to expect argv[2] or it will show help msg, butt there is no message for argv[3] and that will collapse a tower so its in here, where the program knows there is argv[3]
+    cmp r8,     "-o"
+    je .part2              ; part 2 of checking da stuff, idk how i get argv[4] tho
+    jne _start             ; jump if not equal _start
+.part2
+    call _exit             ; placeholder code
